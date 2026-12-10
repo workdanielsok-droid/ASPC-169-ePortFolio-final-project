@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Daniel Sokolov ePortfolio</title>
+<meta name="claude:search" content="A three-page engineering student ePortfolio with an About Me page, a single-page design project story and a video reflection page. The project page walks from early concept sketches through three prototypes of an on-site water recycling system for data centre cooling, with an animated system diagram, an interactive risk matrix and a water-savings estimate calculator. Dark, water-and-UV themed styling.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&family=Source+Sans+3:ital,wght@0,400;0,600;1,400&display=swap">
+<style>
+/* VOICE: confident first-year engineer presenting to an industry engineer; plain words, real numbers.
+   IDEA: the page behaves like a lit UV chamber in a dark plant room: deep water night, cyan flow, violet UV glow.
+   PICTURE: an animated loop diagram of the treatment system; an orbit drawing on About.
+   COLOUR and TYPE: night water #07131c, cyan #3dd6d0 flow, UV violet #8c8cff accent, coral for risk; Archivo + Source Sans 3.
+   LAYOUT: one hash-routed page per view; project reads top to bottom as a timeline with figures beside short text. */
+:root{color-scheme:dark;--bg:#07131c;--s1:#0c1e2a;--s2:#12293a;--line:#1f3b4f;--ink:#e7f1f5;--mut:#a3bac6;--cy:#3dd6d0;--uv:#8c8cff;--co:#ff7a59;--am:#f2c14e}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Source Sans 3",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Archivo,system-ui,sans-serif;line-height:1.08;text-wrap:balance;margin:0 0 .5em}
+h1{font-size:clamp(34px,5vw,52px);font-weight:800}h2{font-size:clamp(26px,3.2vw,36px);font-weight:800}h3{font-size:20px;font-weight:600}
+p{margin:0 0 1em;max-width:68ch}a{color:var(--cy)}
+.band{padding:clamp(32px,5vw,72px) max(5vw,16px)}.wrap{max-width:1180px;margin:0 auto}
+.mut{color:var(--mut)}.small{font-size:14px}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--cy);color:var(--ink);background:transparent;text-decoration:none;font:600 16px "Source Sans 3",sans-serif;cursor:pointer}
+.btn.fill{background:var(--cy);color:#04232a}.btn:focus-visible,a:focus-visible,input:focus-visible,button:focus-visible{outline:3px solid var(--uv);outline-offset:3px}
+figure{margin:0}figcaption{font-size:14.5px;color:var(--mut);margin-top:10px;line-height:1.45}
+figcaption b{color:var(--ink)}
+.shot{display:block;width:100%;border-radius:10px;border:1px solid var(--line);background:#fff;cursor:zoom-in}
+.shot.ph{background:#000}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15.5px}th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}th{color:var(--mut);font-weight:600}
+@media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;color:var(--mut)}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+.view{display:none}.view.on{display:block}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<style>
+.top{position:sticky;top:0;z-index:20;background:rgba(7,19,28,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 20px;padding:10px max(5vw,16px)}
+.brand{font:800 18px Archivo,sans-serif;color:var(--ink);text-decoration:none;display:flex;align-items:center;gap:10px}
+.dot{width:12px;height:12px;border-radius:50%;background:var(--cy);box-shadow:0 0 12px var(--cy)}
+.tabs{display:flex;flex-wrap:wrap;gap:4px}
+.tabs a{min-height:44px;display:flex;align-items:center;padding:0 14px;border-radius:999px;color:var(--mut);text-decoration:none;font-weight:600}
+.tabs a[aria-current=page]{background:var(--s2);color:var(--ink);box-shadow:inset 0 0 0 1px var(--line)}
+</style>
+<header class="top"><div class="wrap">
+  <a class="brand" href="#about"><span class="dot"></span>Daniel Sokolov</a>
+  <nav class="tabs" aria-label="Pages"><a href="#about">About me</a><a href="#project">Design project</a><a href="#reflection">Reflection</a></nav>
+</div></header>
+
+<!-- ===================== ABOUT ===================== -->
+<main id="v-about" class="view">
+<style>
+.ahero{background:radial-gradient(ellipse 80% 90% at 85% 40%,#14304a 0%,transparent 70%),var(--bg)}
+.ag{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.lead{font-size:20px;color:var(--ink)}
+.orbit{aspect-ratio:1/1;max-width:460px;width:100%;margin-inline:auto}
+.orbit .ring{fill:none;stroke:var(--line);stroke-width:1.5}
+.orbit .sat{animation:spin 40s linear infinite;transform-origin:250px 250px}
+@keyframes spin{to{transform:rotate(360deg)}}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:18px}
+.card{background:var(--s1);border:1px solid var(--line);border-radius:14px;padding:22px}
+.card p:last-child{margin-bottom:0}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}
+.chips li{padding:6px 12px;border-radius:999px;background:var(--s2);border:1px solid var(--line);font-size:15px}
+.chips li span{color:var(--mut)}
+.plink{display:block;text-decoration:none;color:var(--ink)}
+.plink:hover{border-color:var(--cy)}
+@media(max-width:760px){.ag{grid-template-columns:1fr}.orbit{max-width:300px;order:-1}}
+</style>
+<section class="band ahero"><div class="wrap ag">
+  <div>
+    <h1>Daniel Sokolov</h1>
+    <p class="lead">First-year engineering student at UBC Okanagan, heading toward aerospace. I want to help build the next generation of spacecraft, and make them more sustainable than the last.</p>
+    <p class="mut">I'm a member of the aerostructures sub-team at UBCO Aerospace, and I'm finishing my first year of common engineering: design, calculus, linear algebra, statics, thermodynamics and technical communication.</p>
+    <p style="display:flex;flex-wrap:wrap;gap:10px;margin-top:22px"><a class="btn fill" href="https://www.linkedin.com/in/daniel-sokolov-6b6760390/">Connect on LinkedIn</a><a class="btn" href="#project">See my design project</a></p>
+  </div>
+  <svg class="orbit" viewBox="0 0 500 500" role="img" aria-label="Illustration of a planet with a space station in orbit">
+    <defs>
+      <radialGradient id="pl" cx="38%" cy="35%" r="70%"><stop offset="0" stop-color="#3dd6d0"/><stop offset=".55" stop-color="#14607a"/><stop offset="1" stop-color="#08202e"/></radialGradient>
+      <radialGradient id="glow" r="50%"><stop offset="0" stop-color="#3dd6d0" stop-opacity=".25"/><stop offset="1" stop-color="#3dd6d0" stop-opacity="0"/></radialGradient>
+    </defs>
+    <circle cx="250" cy="250" r="240" fill="url(#glow)"/>
+    <ellipse class="ring" cx="250" cy="250" rx="225" ry="225"/>
+    <ellipse class="ring" cx="250" cy="250" rx="170" ry="170" stroke-dasharray="4 8"/>
+    <circle cx="250" cy="250" r="112" fill="url(#pl)"/>
+    <path d="M160 222c30 8 52-14 82-4s40 30 74 18" fill="none" stroke="#7fe8e3" stroke-opacity=".35" stroke-width="10" stroke-linecap="round"/>
+    <path d="M178 292c26-6 46 12 74 4s38-22 64-12" fill="none" stroke="#7fe8e3" stroke-opacity=".25" stroke-width="8" stroke-linecap="round"/>
+    <g class="sat">
+      <g transform="translate(250 25)">
+        <rect x="-46" y="-7" width="32" height="14" rx="2" fill="#8c8cff"/><rect x="14" y="-7" width="32" height="14" rx="2" fill="#8c8cff"/>
+        <rect x="-14" y="-3" width="28" height="6" fill="#c9d7df"/><rect x="-8" y="-12" width="16" height="24" rx="4" fill="#e7f1f5"/>
+        <circle r="3" cy="0" fill="#3dd6d0"/>
+      </g>
+    </g>
+    <g transform="translate(400 120) rotate(-20)"><rect x="-12" y="-3" width="24" height="6" rx="3" fill="#a3bac6"/><circle cx="-14" r="6" fill="none" stroke="#a3bac6" stroke-width="2"/><circle cx="14" r="6" fill="none" stroke="#a3bac6" stroke-width="2"/></g>
+  </svg>
+</div></section>
+
+<section class="band" style="background:var(--s1)"><div class="wrap cards">
+  <div>
+    <h2>Why engineering</h2>
+    <p>Aerospace is what pulled me into engineering. I've been around it on many occasions, and visiting the Kennedy Space Center was one of the biggest: standing next to hardware that actually flew made it real that people design these machines, and that I wanted to be one of them.</p>
+    <p>Engineering is the path from being impressed by spacecraft to helping build them. My long-term goal is to work for an aerospace company on more sustainable spacecraft, because getting to orbit shouldn't have to cost the planet we launch from.</p>
+  </div>
+  <div>
+    <h2>My learning journey</h2>
+    <p>First year has been about building foundations. Statics and thermodynamics gave me the tools to reason about structures and energy. Design gave me my first full engineering project, from stakeholder analysis to a physical prototype. Technical communication taught me to explain that work clearly.</p>
+    <p>Outside class, the aerostructures sub-team at UBCO Aerospace is where I apply it: real parts, real constraints, and people who know far more than I do yet.</p>
+  </div>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <h2>Skills</h2>
+  <ul class="chips">
+    <li>Python <span>· basic</span></li><li>SolidWorks <span>· basic</span></li><li>Team organization &amp; leadership</li><li>Meeting minutes &amp; project coordination</li><li>Stakeholder analysis</li><li>Risk assessment</li><li>Life cycle analysis <span>· IDEMAT</span></li><li>Technical report writing</li>
+  </ul>
+</div></section>
+
+<section class="band" style="background:var(--s1)"><div class="wrap">
+  <h2>Work and projects</h2>
+  <div class="cards">
+    <a class="card plink" href="#project"><h3>Closing the loop on data centre water</h3><p class="mut">APSC 169 design project: an on-site water treatment and recycling system for data centre cooling, taken from concept sketches to a physical prototype.</p><span style="color:var(--cy);font-weight:600">Read the project story →</span></a>
+    <div class="card"><h3>UBCO Aerospace: aerostructures</h3><p class="mut">Member of the aerostructures sub-team, working on the structural side of the club's aerospace projects.</p></div>
+    <div class="card"><h3>Team proposal for Launch Okanagan</h3><p class="mut">APSC 176 team proposal project for a real client, focused on youth moving out for college.</p></div>
+  </div>
+</div></section>
+
+<section class="band"><div class="wrap cards">
+  <div><h2>Outside the classroom</h2>
+    <p>I follow modern drones closely, especially how they are changing everyday work: inspection, delivery, mapping, and jobs that used to need a ladder or a helicopter.</p>
+    <p>I'm also watching the retirement of the International Space Station and the race to put new habitable stations in orbit. How we replace the ISS will shape where people live and work in space for the next few decades.</p>
+  </div>
+  <div class="card" style="align-self:start"><h2>Let's talk</h2><p>I'm always glad to hear from engineers, especially in aerospace. If something here caught your interest, reach out.</p><a class="btn fill" href="https://www.linkedin.com/in/daniel-sokolov-6b6760390/">Message me on LinkedIn</a><p class="small mut" style="margin-top:12px">linkedin.com/in/daniel-sokolov-6b6760390</p></div>
+</div></section>
+</main>
+
+<!-- ===================== PROJECT ===================== -->
+<main id="v-project" class="view">
+<style>
+.phero{background:radial-gradient(ellipse 70% 80% at 80% 50%,#17305a55,transparent 70%),var(--bg)}
+.pg{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(24px,4vw,48px);align-items:center}
+.kick{color:var(--cy);font-weight:600;margin-bottom:8px}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:22px}
+.stat{border-top:2px solid var(--cy);padding-top:8px}.stat b{display:block;font:800 clamp(24px,3vw,32px) Archivo,sans-serif;white-space:nowrap}.stat span{font-size:14px;color:var(--mut)}
+.loopbox{overflow-x:auto}.loop{width:100%;min-width:520px;height:auto;display:block}
+.loop text{font:600 14px "Source Sans 3",sans-serif;fill:var(--ink)}.loop .sub{font-weight:400;font-size:12.5px;fill:var(--mut)}
+.flow{fill:none;stroke:var(--cy);stroke-width:4;stroke-dasharray:10 12;animation:flow 1.6s linear infinite}
+.flow.w{stroke:var(--co);stroke-width:3}.flow.f{stroke:#6fb3ff;stroke-width:3}
+@keyframes flow{to{stroke-dashoffset:-44}}
+.node{fill:var(--s2);stroke:var(--line);stroke-width:1.5}.node.uv{stroke:var(--uv);filter:drop-shadow(0 0 8px #8c8cff99)}
+@media(max-width:860px){.pg{grid-template-columns:1fr}}
+@media(max-width:480px){.stats{grid-template-columns:1fr 1fr}}
+</style>
+<section class="band phero"><div class="wrap pg">
+  <div>
+    <p class="kick">APSC 169 design project · Team L2O-3</p>
+    <h1>Closing the loop on data centre water</h1>
+    <p>Data centres drink water to stay cool. Our client's facility could draw up to <b>5,000 m³ a day</b> from a nearby river, with fish and wetlands downstream. We designed an on-site plant that cleans the cooling water after it is used and sends it around again, so less has to come from the river.</p>
+    <div class="stats">
+      <div class="stat"><b>≥10%</b><span>water reduction target</span></div>
+      <div class="stat"><b>20–30%</b><span>of cooling water returns as liquid we can recycle</span></div>
+      <div class="stat"><b>3</b><span>prototypes, virtual to physical</span></div>
+    </div>
+  </div>
+  <figure>
+    <div class="loopbox">
+    <svg class="loop" viewBox="0 0 640 400" role="img" aria-label="Animated diagram of the final treatment loop">
+      <path class="flow" d="M110 300 V120 H230"/>
+      <path class="flow" d="M290 120 H360"/>
+      <path class="flow" d="M430 120 H520 V170"/>
+      <path class="flow" d="M520 240 V300 H430"/>
+      <path class="flow" d="M360 300 H290"/>
+      <path class="flow" d="M230 300 H170"/>
+      <path class="flow w" d="M395 92 V40 H600"/>
+      <path class="flow f" d="M260 370 V330"/>
+      <rect class="node" x="40" y="250" width="130" height="100" rx="10"/><text x="105" y="295" text-anchor="middle">Data blocks</text><text class="sub" x="105" y="315" text-anchor="middle">servers heat the water</text>
+      <rect class="node" x="200" y="90" width="90" height="60" rx="10"/><text x="245" y="117" text-anchor="middle">Sediment</text><text class="sub" x="245" y="134" text-anchor="middle">filter</text>
+      <rect class="node" x="360" y="90" width="70" height="60" rx="10"/><text x="395" y="117" text-anchor="middle">RO</text><text class="sub" x="395" y="134" text-anchor="middle">membrane</text>
+      <ellipse class="node uv" cx="520" cy="205" rx="58" ry="36"/><text x="520" y="202" text-anchor="middle">UV chamber</text><text class="sub" x="520" y="219" text-anchor="middle">ellipse, steel</text>
+      <rect class="node" x="360" y="270" width="70" height="60" rx="10"/><text x="395" y="297" text-anchor="middle">Turbine</text><text class="sub" x="395" y="314" text-anchor="middle">gravity-fed</text>
+      <rect class="node" x="230" y="270" width="60" height="60" rx="10"/><text x="260" y="297" text-anchor="middle">Tank</text><text class="sub" x="260" y="314" text-anchor="middle">HDPE</text>
+      <text x="600" y="30" text-anchor="end" style="fill:var(--co)">Reject stream → municipal treatment</text>
+      <text x="270" y="392" style="fill:#6fb3ff">Fresh river water tops up</text>
+      <text x="70" y="140" class="sub">CPVC piping, 30–70 °C</text>
+    </svg>
+    </div>
+    <figcaption><b>The final system at a glance.</b> Hot water leaves the servers, loses its sediment, dissolved minerals and microbes, spins a small turbine, then waits in a tank to cool the servers again. Only the dirtiest stream leaves the site.</figcaption>
+  </figure>
+</div></section>
+
+<style>
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,48px)}
+.role li{margin-bottom:6px}
+@media(max-width:760px){.two{grid-template-columns:1fr}}
+</style>
+<section class="band" style="background:var(--s1)"><div class="wrap two">
+  <div>
+    <h2>What we had to achieve</h2>
+    <div class="scroll"><table class="stack"><thead><tr><th>Requirement</th><th>How we measure it</th></tr></thead><tbody>
+      <tr><td>Use at least 10% less than the 5,000 m³/day maximum</td><td>Share of water recirculated, from flow meters</td></tr>
+      <tr><td>Reduce harm to fish at the river intake</td><td>Less water drawn from the river</td></tr>
+      <tr><td>Avoid wetland disturbance</td><td>Less water drawn from the river</td></tr>
+      <tr><td>30-year operating life</td><td>Corrosion-resistant, replaceable parts</td></tr>
+      <tr><td>Under 40% of total energy spent on cooling</td><td>Energy used per litre treated</td></tr>
+    </tbody></table></div>
+  </div>
+  <div>
+    <h2>My role</h2>
+    <p>I kept the team organized and moved the project from a blank page to a buildable plan.</p>
+    <ul class="role">
+      <li><b>Team coordination:</b> organized the team, took meeting minutes, submitted reports and was our main contact with the TA.</li>
+      <li><b>Problem definition:</b> stakeholder analysis and assessment of existing solutions, before any ideas were generated.</li>
+      <li><b>Ideas to decision:</b> solution generation, choosing the most promising idea, and outlining what each prototype needed.</li>
+      <li><b>Prototype 1:</b> wrote the detailed description of the system that the team modelled the prototype on.</li>
+      <li><b>Risk and impact:</b> risk assessment of the prototypes and a simplified life cycle analysis in IDEMAT.</li>
+    </ul>
+  </div>
+</div></section>
+
+<style>
+.step{display:grid;grid-template-columns:64px minmax(0,1fr);gap:0 20px;position:relative}
+.step::before{content:"";position:absolute;left:31px;top:64px;bottom:-40px;width:2px;background:linear-gradient(var(--cy),var(--line))}
+.step:last-child::before{display:none}
+.badge{width:64px;height:64px;border-radius:50%;display:grid;place-items:center;background:var(--s2);border:2px solid var(--cy);font:800 15px Archivo,sans-serif;text-align:center;line-height:1.05}
+.step+.step{margin-top:56px}
+.sbody{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:24px 36px;align-items:start}
+.dec{list-style:none;padding:0;margin:0}.dec li{padding:10px 0 10px 28px;border-top:1px solid var(--line);position:relative}
+.dec li::before{content:"→";position:absolute;left:0;color:var(--cy);font-weight:700}
+.trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.trio .shot{aspect-ratio:4/3;object-fit:contain}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.pair .shot{aspect-ratio:16/10;object-fit:cover}
+.tag{display:inline-block;font-size:13px;font-weight:600;padding:2px 10px;border-radius:999px;margin-bottom:6px}
+.tag.bad{background:#ff7a5922;color:var(--co)}.tag.good{background:#3dd6d022;color:var(--cy)}
+@media(max-width:860px){.sbody{grid-template-columns:1fr}}
+@media(max-width:560px){.step{grid-template-columns:1fr}.badge{width:52px;height:52px;margin-bottom:12px}.step::before{display:none}.trio{grid-template-columns:1fr}}
+</style>
+<section class="band"><div class="wrap">
+  <h2>How the design evolved</h2>
+  <p class="mut" style="margin-bottom:40px">Each prototype answered a question the last one raised. Click any figure to enlarge it.</p>
+
+  <article class="step"><div class="badge">Idea</div><div>
+    <h3>Three concepts, one winner</h3>
+    <div class="sbody">
+      <div><p>We generated a long list of ideas and sketched our top three. A weighted decision matrix and a sensitivity analysis both ranked <b>Idea 1</b> highest, and the team voted to prototype it.</p>
+      <ul class="dec"><li><b>Idea 14, cooling gel:</b> cheap and low-maintenance, but scored lower in the matrix.</li><li><b>Idea 19, full wastewater plant:</b> could nearly eliminate fresh intake, but needs a huge up-front investment and heavy maintenance.</li><li><b>Idea 1, UV treatment loop:</b> fit inside the existing building and worked with the existing cooling loop.</li></ul></div>
+      <figure><div class="trio">
+        <img class="shot" src="img/concept-idea1.jpg" alt="Sketch of Idea 1, UV treatment loop with gravity turbine" loading="lazy">
+        <img class="shot" src="img/concept-idea14.jpg" alt="Sketch of Idea 14, hydrogel coating on server racks" loading="lazy">
+        <img class="shot" src="img/concept-idea19.jpg" alt="Sketch of Idea 19, full on-site wastewater treatment plant" loading="lazy">
+      </div><figcaption><b>Low-fidelity sketches.</b> Left: Idea 1, UV sanitization with a gravity turbine (selected). Middle: Idea 14, a hydrogel coating that cools servers without water. Right: Idea 19, a full on-site wastewater plant.</figcaption></figure>
+    </div>
+  </div></article>
+
+  <article class="step"><div class="badge">P1</div><div>
+    <h3>Prototype 1: lay out the whole loop on paper</h3>
+    <div class="sbody">
+      <div><p>A <b>virtual</b> prototype let us test the layout and logic for free, before buying a single pipe. Tracing every flow path exposed gaps right away.</p>
+      <ul class="dec"><li><b>CPVC piping, not PVC:</b> waste water reaches 30–70 °C, but standard PVC is only rated to 66 °C. CPVC handles 120 °C.</li><li><b>Stainless steel UV chamber:</b> UV light degrades plastic.</li><li><b>Valves and a bypass</b> so the UV chamber can be serviced. Bypassed water isn't disinfected, so it goes to municipal treatment.</li><li><b>Two flow meters with alarms</b> to catch our riskiest failure, a pump stopping and servers overheating.</li></ul></div>
+      <figure><img class="shot" src="img/p1-diagram.jpg" alt="Detailed system diagram of Prototype 1" loading="lazy"><figcaption><b>Prototype 1 system diagram (not to scale).</b> Water leaves the data blocks, passes the sediment filter and UV chamber, drops through a turbine and rejoins fresh intake water at the pump. At most 30% of 5,000 m³/day, about 1,500 m³/day, flows through the treatment line.</figcaption></figure>
+    </div>
+  </div></article>
+
+  <article class="step"><div class="badge">Risk</div><div>
+    <h3>Risk assessment: what could go wrong?</h3>
+    <div class="sbody">
+      <div><p>We scored 15 risks in Prototype 1 as <b>likelihood × severity</b> (1 to 5 each). Six came out high. The worst, at 15, was <b>dissolved minerals slipping past both filters</b> and corroding the pipes, since sediment filters and UV light can't remove them.</p>
+      <p>Each high risk got a mitigation plan. Tap a risk to see what it is.</p>
+      <div id="rinfo" class="card" style="padding:16px;min-height:96px" aria-live="polite"><span class="mut">Tap a risk on the matrix.</span></div></div>
+      <figure>
+        <div id="matrix"></div>
+        <figcaption><b>Probability-impact matrix for Prototype 1.</b> Risks cluster at “possible” likelihood with moderate to major severity, mostly around water quality and getting operators to adopt the system.</figcaption>
+        <h3 style="margin-top:26px">Score before → after mitigation</h3>
+        <div id="bars"></div>
+        <figcaption>The biggest drops came from engineering fixes: reverse osmosis for T2 (15 → 6) and a UV intensity sensor that diverts water if the dose drops for S2 (12 → 4). The risks that stay highest, P3 and O3 at 8, are about scheduling and operator trust, not hardware.</figcaption>
+      </figure>
+    </div>
+  </div></article>
+
+  <article class="step"><div class="badge">P2</div><div>
+    <h3>Prototype 2: catch what the filters missed</h3>
+    <div class="sbody">
+      <div><p>We improved the filter train instead of redesigning it, aiming straight at the top risk.</p>
+      <ul class="dec"><li><b>Reverse osmosis added</b> after the sediment filter. A pump pushes water through a polyamide membrane that removes dissolved minerals. The reject stream leaves the system.</li><li><b>HDPE storage tank added</b> after the turbine, with a valve that meters water back into cooling. Prototype 1 had nowhere to hold treated water.</li><li><b>New riskiest assumption:</b> will the water be clean enough for the RO membrane to last?</li></ul></div>
+      <figure><img class="shot" src="img/p2-diagram.jpg" alt="Detailed system diagram of Prototype 2" loading="lazy"><figcaption><b>Prototype 2 system diagram (not to scale).</b> Still virtual, so we could test layouts and how easily each part can be replaced before buying hardware. The RO stage now sits between the sediment filter and the UV chamber.</figcaption></figure>
+    </div>
+  </div></article>
+
+  <article class="step"><div class="badge">P3</div><div>
+    <h3>Prototype 3: build the UV chamber and pour water in</h3>
+    <p>Adding RO changed the amount and condition of water reaching the UV chamber, so we built our first <b>physical</b>, focused prototype from cardboard, tape, foil and battery LEDs, with all wiring outside so water and electronics never met.</p>
+    <div class="pair" style="margin-top:18px">
+      <figure><span class="tag bad">Iteration 1 · rectangle</span><img class="shot ph" src="img/p3-rect-water.jpg" alt="Water left in the rectangular foil chamber after pouring" loading="lazy"><figcaption><b>Water was left behind.</b> The flat bottom and an outlet smaller than the wall trapped water. In a real plant, standing water breeds bacteria whenever the chamber is shut down.</figcaption></figure>
+      <figure><span class="tag good">Iteration 2 · ellipse</span><img class="shot ph" src="img/p3-ellipse-water.jpg" alt="Elliptical chamber draining completely into a dish" loading="lazy"><figcaption><b>It drained completely.</b> The curved ellipse let every drop flow out.</figcaption></figure>
+      <figure><img class="shot ph" src="img/p3-rect-light.jpg" alt="Rectangular chamber lit by blue LEDs" loading="lazy"><figcaption><b>Light test, rectangle.</b> The whole chamber lit up, so the light layout worked.</figcaption></figure>
+      <figure><img class="shot ph" src="img/p3-ellipse-light.jpg" alt="Elliptical chamber lit more evenly by blue LEDs" loading="lazy"><figcaption><b>Light test, ellipse.</b> Brighter and more even. A reflective ellipse bounces UV light into every part of the chamber.</figcaption></figure>
+    </div>
+    <ul class="dec" style="margin-top:20px;max-width:80ch"><li><b>Automatic seals</b> at the entrance and exit hold water long enough for full disinfection, then release a large volume at once to spin the turbine.</li><li><b>Remaining risk:</b> stainless steel isn't fully water-repellent, so a film stays on the walls. A wipe-down protocol at every shutdown keeps the chamber dry.</li></ul>
+  </div></article>
+</div></section>
+
+<style>
+.calc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:center}
+.sl{margin-bottom:18px}.sl label{display:flex;justify-content:space-between;gap:12px;font-weight:600}.sl output{color:var(--cy);white-space:nowrap}
+input[type=range]{width:100%;height:44px;accent-color:var(--cy);margin:0}
+.big{font:800 clamp(44px,7vw,72px)/1 Archivo,sans-serif;color:var(--cy);white-space:nowrap}
+.meter{height:14px;border-radius:7px;background:var(--s2);position:relative;margin:14px 0 6px;overflow:hidden}
+.meter i{position:absolute;inset:0 auto 0 0;background:linear-gradient(90deg,#1a8f8a,var(--cy));border-radius:7px;transition:width .3s}
+.meter b{position:absolute;top:0;bottom:0;width:2px;background:var(--am)}
+.rrow{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:20px}
+@media(max-width:760px){.calc{grid-template-columns:1fr}}
+</style>
+<section class="band" style="background:var(--s1)"><div class="wrap">
+  <h2>Does it hit the target? An estimate</h2>
+  <p class="mut">We never measured final performance, so this is a back-of-envelope estimate from figures in our report plus two stated assumptions. Move the sliders to see how sensitive it is.</p>
+  <div class="calc" style="margin-top:24px">
+    <div>
+      <div class="sl"><label for="r">Cooling water returning as liquid <output id="ro"></output></label><input id="r" type="range" min="20" max="30" step="1" value="25"><span class="small mut">From our research: 20–30%.</span></div>
+      <div class="sl"><label for="k">Share the RO membrane keeps (recovery) <output id="ko"></output></label><input id="k" type="range" min="60" max="90" step="1" value="75"><span class="small mut">Assumption; the rest leaves as the reject stream.</span></div>
+      <div class="sl"><label for="h">Turbine drop height <output id="ho"></output></label><input id="h" type="range" min="1" max="10" step="0.5" value="3"><span class="small mut">Assumption, with 70% turbine efficiency.</span></div>
+    </div>
+    <div class="card">
+      <div class="small mut">River water saved</div>
+      <div class="big" id="pct">–</div>
+      <div class="meter" aria-hidden="true"><i id="bar"></i><b style="left:33.3%"></b></div>
+      <div class="small mut">Gold line: 10% target (scale 0–30%)</div>
+      <div class="rrow"><div class="stat"><b id="m3">–</b><span>m³/day recycled</span></div><div class="stat"><b id="kw">–</b><span>turbine energy per day</span></div></div>
+      <p class="small mut" style="margin:16px 0 0" id="verdict"></p>
+    </div>
+  </div>
+</div></section>
+
+<style>.next li{margin-bottom:8px}</style>
+<section class="band"><div class="wrap two">
+  <div><h2>Where it landed</h2>
+  <p>The final design is a closed treatment loop inside the existing building: <b>sediment filter → reverse osmosis → elliptical stainless UV chamber → gravity turbine → HDPE storage tank → pump</b>, in CPVC piping, with flow meters, alarms and a maintenance bypass. By our estimate it beats the 10% water-reduction target with room to spare, without expanding the data centre's footprint.</p>
+  <p class="mut">The turbine's output is small. Its real value is a modest energy credit; the water savings carry the design.</p></div>
+  <div><h2>What I'd test next</h2>
+  <ul class="next"><li>Sample real cooling water to confirm the RO membrane's lifespan, our riskiest assumption in Prototype 2.</li><li>Measure the turbine's output against the energy the RO pump uses.</li><li>Build the chamber in steel and test the automatic seals.</li><li>Carry the risk assessment through to Prototypes 2 and 3, and add a cost estimate.</li></ul></div>
+</div></section>
+</main>
+
+<!-- ===================== REFLECTION ===================== -->
+<main id="v-reflection" class="view">
+<style>
+.vid{position:relative;aspect-ratio:16/9;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:radial-gradient(ellipse at 50% 40%,#1b2f6a,#07131c 70%)}
+.vid iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.vfall{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:20px}
+.play{width:84px;height:84px;border-radius:50%;background:var(--cy);display:grid;place-items:center;margin:0 auto 14px;box-shadow:0 0 40px #3dd6d088}
+.q{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:16px}
+.q .card h3{color:var(--cy)}
+</style>
+<section class="band"><div class="wrap" style="max-width:980px">
+  <h1>Reflection</h1>
+  <p class="mut">What I learned from the APSC 169 design project, why it matters, what I'll do next, and the gap I found in my own skills.</p>
+  <div class="vid" id="vid">
+    <div class="vfall"><div><div class="play"><svg width="34" height="34" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="#04232a"/></svg></div>
+      <a class="btn fill" href="https://youtu.be/soAAENOoyzI">Watch the reflection video on YouTube</a></div></div>
+  </div>
+  <p class="small mut" style="margin-top:10px">Video not playing? <a href="https://youtu.be/soAAENOoyzI">Open it on YouTube</a> (youtu.be/soAAENOoyzI).</p>
+</div></section>
+<section class="band" style="background:var(--s1)"><div class="wrap">
+  <h2>Key points from the video</h2>
+  <div class="q">
+    <div class="card"><h3>What?</h3><p>Teamwork in practice, not just in theory: watching my team move from forming to performing, and learning to give and take criticism. I also learned my communication needed work.</p></div>
+    <div class="card"><h3>So what?</h3><p>Almost all real engineering is done in teams. When one person goes quiet the whole schedule slips, and it's better to learn that now than on a real project.</p></div>
+    <div class="card"><h3>Now what?</h3><p>Regular progress updates, flagging problems as soon as I'm stuck, asking for feedback mid-project, and balancing efficiency with a team where everyone feels safe to speak up.</p></div>
+    <div class="card"><h3>Information gap</h3><p>Team communication: how often to update, how to raise problems early, and how to give honest feedback. I closed it with teammate feedback and course material, and I'll keep building it.</p></div>
+  </div>
+</div></section>
+</main>
+
+<style>
+footer{border-top:1px solid var(--line);padding:24px max(5vw,16px);color:var(--mut);font-size:14px}
+dialog{border:0;padding:0;background:transparent;max-width:96vw;max-height:94vh}
+dialog::backdrop{background:rgba(2,8,12,.88)}
+dialog img{max-width:96vw;max-height:86vh;display:block;border-radius:10px;background:#fff}
+dialog p{color:#e7f1f5;font-size:15px;max-width:90ch;margin:10px 0 0}
+dialog button{position:fixed;top:12px;right:12px}
+.mx{display:grid;grid-template-columns:28px repeat(5,minmax(0,1fr));gap:4px;font-size:13px}
+.mx .c{min-height:58px;border-radius:6px;padding:4px;display:flex;flex-wrap:wrap;gap:3px;align-content:flex-start}
+.mx .ax{color:var(--mut);display:grid;place-items:center;text-align:center;font-size:12px;line-height:1.1}
+.rk{min-height:30px;min-width:34px;padding:0 6px;border-radius:6px;border:1px solid #0006;background:#07131ccc;color:var(--ink);font:600 13px "Source Sans 3",sans-serif;cursor:pointer}
+.rk[aria-pressed=true]{outline:2px solid var(--ink)}
+.br{display:grid;grid-template-columns:44px minmax(0,1fr) 64px;align-items:center;gap:10px;margin:8px 0;font-size:15px}
+.br .t{height:12px;background:var(--s2);border-radius:6px;position:relative}
+.br .t i{position:absolute;inset:0 auto 0 0;border-radius:6px}
+.br span:last-child{white-space:nowrap;text-align:right}
+</style>
+<footer><div class="wrap">Daniel Sokolov · APSC 169 ePortfolio · UBC Okanagan, 2026. Project work by Team L2O-3; figures from our Report 4.</div></footer>
+<dialog id="lb"><button class="btn fill" id="lbx" type="button">Close</button><img id="lbi" alt=""><p id="lbc"></p></dialog>
+
+<script>
+{
+const views=['about','project','reflection'];
+function route(){
+  const h=location.hash.slice(1);const v=views.includes(h)?h:'about';
+  for(const x of views)document.getElementById('v-'+x).classList.toggle('on',x===v);
+  for(const a of document.querySelectorAll('.tabs a')){if(a.getAttribute('href')==='#'+v)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')}
+  document.title=({about:'About Daniel Sokolov',project:'Design Project · Daniel Sokolov',reflection:'Reflection · Daniel Sokolov'})[v];
+  window.scrollTo(0,0);
+  if(v==='reflection')loadVideo();
+}
+addEventListener('hashchange',route);route();
+
+let vidDone=false;
+function loadVideo(){
+  if(vidDone)return;vidDone=true;
+  if(/claude|anthropic/i.test(location.hostname))return;
+  const f=document.createElement('iframe');
+  f.src='https://www.youtube-nocookie.com/embed/soAAENOoyzI';f.title='Reflection video';f.allow='accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen';f.allowFullscreen=true;
+  document.getElementById('vid').appendChild(f);
+}
+
+const lb=document.getElementById('lb'),lbi=document.getElementById('lbi'),lbc=document.getElementById('lbc');
+for(const im of document.querySelectorAll('img.shot')){
+  im.tabIndex=0;
+  const open=()=>{lbi.src=im.src;lbi.alt=im.alt;const fc=im.closest('figure')?.querySelector('figcaption');lbc.textContent=fc?fc.textContent:im.alt;try{lb.showModal()}catch(e){}};
+  im.addEventListener('click',open);im.addEventListener('keydown',e=>{if(e.key==='Enter')open()});
+}
+document.getElementById('lbx').addEventListener('click',()=>lb.close());
+lb.addEventListener('click',e=>{if(e.target===lb)lb.close()});
+
+const R=[
+ ['S1',2,4,'Technician exposed to UV-C light while servicing a lamp','Safety · external'],
+ ['S2',3,4,'Pathogens get through if a UV lamp breaks or fails','Safety · preventable',4,'UV intensity sensor diverts water to discharge if the dose drops; replace lamps immediately'],
+ ['S3',2,5,'Hot water leaks onto server electrical equipment','Safety · preventable',5,'Route piping away from or below racks; leak-detection cable, drip trays, pressure relief valve'],
+ ['T1',4,3,'Sediment filter clogs','Technical · external',6,'Pressure gauge across the filter, sediment trap, two filter housings in parallel'],
+ ['T2',5,3,'Dissolved minerals pass through and corrode the pipes','Technical · preventable',6,'Add reverse osmosis and conductivity sensors to track mineral levels'],
+ ['T3',4,2,'Turbine does not recover enough energy','Technical · strategic'],
+ ['P1',3,2,'Long lead times on the UV unit and fittings','Project management · external'],
+ ['P2',3,3,'Cost overrun on the stainless UV chamber and controls','Project management · preventable'],
+ ['P3',3,4,'Live cooling loop needs downtime for tie-in and repairs','Project management · strategic',8,'Bypass pipe to cool in stages, lower server power, schedule tie-in in a maintenance window'],
+ ['O1',2,3,'Water reuse regulations or permits change','Organizational · external'],
+ ['O2',3,3,'Staff not properly trained on filter and lamp maintenance','Organizational · preventable'],
+ ['O3',3,4,'Operator will not risk uptime on recycled water','Organizational · strategic',8,'Convert one cooling loop first with fresh water as fallback; share flow meter data with the operator'],
+ ['M1',3,3,'Cheaper cooling alternatives become mainstream','Market · external'],
+ ['M2',4,2,'Local water is cheaper than running the system','Market · preventable'],
+ ['M3',2,3,'Clients distrust recycled water quality','Market · strategic']];
+const band=s=>s>=16?'#c0392b':s>=10?'#b8563f':s>=6?'#8a6d1f':'#1f5f4a';
+const mx=document.getElementById('matrix');
+let h='<div class="mx" role="grid" aria-label="Risk matrix, likelihood by severity">';
+const LN=['','Rare','Unlikely','Possible','Likely','Almost certain'],SN=['','Negligible','Minor','Moderate','Major','Catastrophic'];
+for(let L=5;L>=1;L--){h+=`<div class="ax">${L}</div>`;for(let S=1;S<=5;S++){h+=`<div class="c" style="background:${band(L*S)}55;border:1px solid ${band(L*S)}">`+R.filter(r=>r[1]===L&&r[2]===S).map(r=>`<button class="rk" type="button" data-id="${r[0]}" aria-pressed="false">${r[0]}</button>`).join('')+'</div>'}}
+h+='<div></div>'+[1,2,3,4,5].map(s=>`<div class="ax">${s}</div>`).join('')+'</div><div class="small mut" style="display:flex;justify-content:space-between;margin-top:6px"><span>↑ Likelihood</span><span>Severity →</span></div>';
+mx.innerHTML=h;
+const info=document.getElementById('rinfo');
+mx.addEventListener('click',e=>{const b=e.target.closest('.rk');if(!b)return;
+  for(const x of mx.querySelectorAll('.rk'))x.setAttribute('aria-pressed',x===b);
+  const r=R.find(x=>x[0]===b.dataset.id),sc=r[1]*r[2];
+  info.innerHTML='';const t=document.createElement('div');
+  t.innerHTML=`<b>${r[0]} · score ${sc}</b> <span class="small mut">(${LN[r[1]]} × ${SN[r[2]]})</span><br><span class="small mut">${r[4]}</span>`;
+  const p=document.createElement('p');p.style.margin='6px 0 0';p.textContent=r[3];t.appendChild(p);
+  if(r[6]){const m=document.createElement('p');m.className='small';m.style.margin='6px 0 0';m.textContent='Mitigation: '+r[6]+' → new score '+r[5]+'.';t.appendChild(m)}
+  info.appendChild(t)});
+document.getElementById('bars').innerHTML=R.filter(r=>r[5]).sort((a,b)=>b[1]*b[2]-a[1]*a[2]).map(r=>{const a=r[1]*r[2];return `<div class="br"><b>${r[0]}</b><div class="t"><i style="width:${a/25*100}%;background:${band(a)}"></i><i style="width:${r[5]/25*100}%;background:var(--cy)"></i></div><span>${a} → ${r[5]}</span></div>`}).join('');
+
+const $=id=>document.getElementById(id);
+function calc(){
+  const r=+$('r').value/100,k=+$('k').value/100,hh=+$('h').value;
+  const m3=5000*r*k,pct=m3/5000*100,P=1000*9.81*(m3/86400)*hh*0.7,kwh=P*24/1000;
+  $('ro').textContent=Math.round(r*100)+'%';$('ko').textContent=Math.round(k*100)+'%';$('ho').textContent=hh+' m';
+  $('pct').textContent=pct.toFixed(1)+'%';$('m3').textContent=Math.round(m3).toLocaleString();$('kw').textContent=kwh.toFixed(1)+' kWh';
+  $('bar').style.width=Math.min(pct/30*100,100)+'%';
+  $('verdict').textContent=(pct>=10?`About ${(pct/10).toFixed(1)}× the 10% target. `:'Below the 10% target. ')+`The turbine makes roughly ${Math.round(P)} W on average: a small energy credit, not a power source.`;
+}
+for(const id of ['r','k','h'])$(id).addEventListener('input',calc);calc();
+}
+</script>
+</body>
+</html>
